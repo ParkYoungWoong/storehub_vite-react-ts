@@ -1,0 +1,87 @@
+# StoreHub - 전국 매장 관리 대시보드 (강의 예제)
+
+프랜차이즈 본사 관리자가 전국 지점의 위치/매출/현황을 보는 내부 대시보드 예제입니다.
+커리큘럼 2일차 기술을 하나의 앱에서 실습하도록 구성했습니다.
+
+## 기술 스택
+
+Vite + TypeScript + React 19(React Compiler) + Tailwind CSS + React Router(v7 Data Mode) + Zustand + TanStack Table + Recharts + React Leaflet + OpenStreetMap + json-server(가짜 REST)
+
+## 실행 방법
+
+```bash
+npm install
+
+# json-server(가짜 API)와 Vite 개발 서버를 한 번에 실행
+npm run start
+```
+
+- 앱: http://localhost:5173
+- 가짜 API(json-server): http://localhost:3001
+
+따로 실행하려면 터미널 2개에서:
+
+```bash
+npm run server   # json-server (포트 3001)
+npm run dev      # Vite 개발 서버
+```
+
+### 데모 로그인 계정
+
+```
+아이디: admin
+비밀번호: 1234
+```
+
+로그인하면 가짜 accessToken을 발급해 localStorage에 저장하고, 보호 라우트의 loader가 토큰을 검사합니다.
+
+## 화면 흐름
+
+```
+로그인 → 대시보드(차트) → 매장 목록(테이블) → 매장 상세(지도+차트)
+                                              ↑
+                          매장 지도(다중 마커) ┘  (마커 팝업 → 상세)
+```
+
+| 경로 | 화면 | 핵심 라이브러리 |
+| --- | --- | --- |
+| `/login` | 로그인 | Zustand(authStore) |
+| `/` | 대시보드 (KPI + 막대/파이/라인 차트) | Recharts |
+| `/stores` | 매장 목록 (검색/정렬/페이지네이션) | TanStack Table |
+| `/stores/:id` | 매장 상세 (단일 마커 지도 + 월별 차트) | React Leaflet + Recharts |
+| `/map` | 전국 지도 (다중 마커 + 팝업) | React Leaflet + OSM |
+
+## 폴더 구조
+
+```
+src/
+  routes/
+    index.tsx          createBrowserRouter (라우트 정의)
+    layouts/Default.tsx 보호 레이아웃(사이드바+헤더+Outlet)
+    loaders/           requiresAuth(가드), stores(데이터 로더)
+    pages/             Login, Dashboard, StoreList, StoreDetail, MapView, NotFound
+  components/
+    TheSidebar, TheHeader
+    table/StoreTable          TanStack Table
+    charts/                   RegionBar, RegionPie, MonthlyLine
+    map/                      StoreMap(다중), SingleMarkerMap(단일)
+    ui/                       Panel, StatusBadge, Spinner, RouteError
+  store/auth.ts        Zustand 인증 스토어(persist)
+  api/                 client(fetch 래퍼), store(매장 API)
+  lib/                 aggregate(집계), format(금액 포맷), leaflet(마커 아이콘 설정)
+  types.ts             공용 타입
+```
+
+## 가짜 데이터
+
+`db.json`에 전국 약 41개 매장(각 최근 12개월 매출)이 들어 있습니다.
+데이터를 다시 만들려면:
+
+```bash
+npm run gen:db
+```
+
+## 참고
+
+- json-server, OSM 타일은 학습/데모용입니다. 실서비스에는 사용하지 마세요.
+- React Compiler가 켜져 있어 `useMemo`/`memo` 없이도 자동 최적화됩니다.

@@ -1,0 +1,21 @@
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
+import type { Store } from '@/types'
+
+// 매장 상세용 단일 마커 지도
+export default function SingleMarkerMap({ store }: { store: Store }) {
+  return (
+    <MapContainer
+      center={[store.lat, store.lng]}
+      zoom={15}
+      scrollWheelZoom
+      className="h-full w-full">
+      <TileLayer
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      />
+      <Marker position={[store.lat, store.lng]}>
+        <Popup>{store.name}</Popup>
+      </Marker>
+    </MapContainer>
+  )
+}
