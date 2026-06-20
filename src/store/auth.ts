@@ -1,9 +1,19 @@
 import { create } from 'zustand'
-import { persist, createJSONStorage } from 'zustand/middleware'
+import { combine, persist } from 'zustand/middleware'
+import { delay } from '@/utils'
+
+export type UserRole = 'admin' | 'manager'
+
+// 역할 키 -> 화면 표시용 한글 라벨
+export const ROLE_LABEL: Record<UserRole, string> = {
+  admin: '본사 관리자',
+  manager: '매장 매니저'
+}
 
 export interface User {
-  username: string
-  name: string
+  id: string
+  username: string // 사용자 이름
+  role: UserRole // 역할
 }
 
 interface AuthState {
@@ -13,7 +23,7 @@ interface AuthState {
 
 interface AuthActions {
   // 비동기 로그인: 가짜 지연 후 계정 검사 -> 성공 시 가짜 토큰 발급. 성공 여부 반환
-  login: (username: string, password: string) => Promise<boolean>
+  login: (id: string, password: string) => Promise<boolean>
   logout: () => void
 }
 
@@ -23,38 +33,46 @@ const initialState: AuthState = {
 }
 
 // 데모용 하드코딩 계정 (실제 서버/검증 없음)
-const FAKE_ACCOUNT = { username: 'admin', password: '1234' }
+interface FakeAccount extends User {
+  password: string
+}
 
-// persist 사용 시 액션을 actions 객체로 묶지 않고 최상위에 둔다(직렬화 대상에서 제외)
+const FAKE_ACCOUNTS: FakeAccount[] = [
+  { id: 'admin', username: '박사장', password: 'admin1234', role: 'admin' },
+  { id: 'heropy', username: '박영웅', password: 'qwer1234', role: 'manager' }
+]
+
 export const useAuthStore = create<AuthState & AuthActions>()(
   persist(
-    set => ({
-      ...initialState,
-      login: async (username, password) => {
-        // 네트워크 지연 흉내 (비동기 액션 예시)
-        await new Promise(resolve => setTimeout(resolve, 600))
-        if (
-          username !== FAKE_ACCOUNT.username ||
-          password !== FAKE_ACCOUNT.password
-        ) {
-          return false
-        }
-        set({
-          user: { username, name: '본사 관리자' },
-          accessToken: `fake-token-${username}-storehub`
-        })
-        return true
+    combine(
+      {
+        ...initialState
       },
-      logout: () => set(initialState)
-    }),
-    {
-      name: 'storehub-auth',
-      storage: createJSONStorage(() => localStorage),
-      // 상태 값만 저장 (액션 함수는 코드에서 다시 정의되므로 제외)
-      partialize: state => ({
-        user: state.user,
-        accessToken: state.accessToken
+      set => ({
+        login: async (id, password) => {
+          await delay(600)
+          const account = FAKE_ACCOUNTS.find(account => {
+            return account.id === id && account.password === password
+          })
+          if (!account) {
+            return false
+          }
+          set({
+            user: {
+              id: account.id,
+              username: account.username,
+              role: account.role
+            },
+            accessToken: `fake-token-${account.id}-storehub`
+          })
+          return true
+        },
+        logout: () => set(initialState)
       })
+    ),
+    {
+      name: 'storehub-auth'
+      // storage: createJSONStorage(() => localStorage) // 기본값
     }
   )
 )

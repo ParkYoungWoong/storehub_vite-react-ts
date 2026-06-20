@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router'
-import { useAuthStore } from '@/store/auth'
+import { ROLE_LABEL, useAuthStore } from '@/store/auth'
 
 export default function TheHeader() {
   const user = useAuthStore(state => state.user)
@@ -12,13 +12,24 @@ export default function TheHeader() {
   }
 
   return (
-    <header className="flex h-14 items-center justify-between border-b border-slate-200 bg-white px-6">
-      <p className="text-sm text-slate-500">전국 매장 관리 대시보드</p>
-      <div className="flex items-center gap-3">
-        <span className="text-sm font-medium text-slate-700">{user?.name}</span>
+    <header className="border-line bg-surface flex h-16 items-center justify-between border-b px-6">
+      <div className="flex items-center gap-2.5">
+        <span className="relative flex size-2">
+          <span className="bg-green absolute inline-flex size-full animate-ping rounded-full opacity-60" />
+          <span className="bg-green relative inline-flex size-2 rounded-full" />
+        </span>
+        <span className="ui-eyebrow text-muted text-xs">Store Operations</span>
+      </div>
+      <div className="flex items-center gap-4">
+        <div className="text-right leading-tight">
+          <p className="text-ink text-sm font-semibold">{user?.username}</p>
+          <p className="text-muted text-[11px]">
+            {user ? ROLE_LABEL[user.role] : ''}
+          </p>
+        </div>
         <button
           onClick={handleLogout}
-          className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50">
+          className="ui-btn ui-btn-ghost px-4 py-2 text-sm">
           로그아웃
         </button>
       </div>

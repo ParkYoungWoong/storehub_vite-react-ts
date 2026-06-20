@@ -12,8 +12,8 @@ type LoaderData = Awaited<ReturnType<typeof storeDetailLoader>>
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-slate-400">{label}</dt>
-      <dd className="font-medium text-slate-700">{value}</dd>
+      <dt className="text-muted text-xs font-medium">{label}</dt>
+      <dd className="text-ink mt-1 text-sm font-semibold">{value}</dd>
     </div>
   )
 }
@@ -27,24 +27,24 @@ export default function StoreDetail() {
 
   return (
     <div className="space-y-6">
-      <div>
+      <header className="border-line border-b pb-5">
         <Link
           to="/stores"
-          className="text-sm text-slate-400 hover:text-slate-600">
-          ← 매장 목록
+          className="ui-eyebrow text-muted hover:text-brand text-xs transition-colors">
+          ← Directory
         </Link>
-        <h1 className="mt-1 flex items-center gap-2 text-xl font-bold text-slate-800">
+        <h1 className="font-display text-ink mt-2 flex flex-wrap items-center gap-3 text-2xl font-extrabold tracking-tight">
           {store.name}
           <StatusBadge status={store.status} />
         </h1>
-        <p className="text-sm text-slate-500">
-          {store.region} · {store.address}
+        <p className="text-muted mt-1 text-sm">
+          {store.region} / {store.address}
         </p>
-      </div>
+      </header>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Panel title="기본 정보">
-          <dl className="grid grid-cols-2 gap-y-4 text-sm">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-5">
             <Info
               label="매니저"
               value={store.manager}
@@ -66,7 +66,7 @@ export default function StoreDetail() {
         <Panel
           title="위치"
           className="overflow-hidden">
-          <div className="h-72 overflow-hidden rounded-lg">
+          <div className="border-line h-72 overflow-hidden rounded-xl border">
             <SingleMarkerMap store={store} />
           </div>
         </Panel>
@@ -75,7 +75,7 @@ export default function StoreDetail() {
       <Panel title="월별 매출 추이">
         <MonthlyLineChart
           data={monthly}
-          color="#22c55e"
+          color="#1565f5"
           valueFormatter={formatManwon}
         />
       </Panel>

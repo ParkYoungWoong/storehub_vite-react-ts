@@ -4,8 +4,8 @@ export default function Spinner({
   label?: string
 }) {
   return (
-    <div className="flex items-center justify-center gap-3 p-10 text-slate-500">
-      <span className="size-5 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600" />
+    <div className="text-muted flex items-center justify-center gap-3 p-10">
+      <span className="border-line border-t-brand size-5 animate-spin rounded-full border-2" />
       <span className="text-sm">{label}</span>
     </div>
   )

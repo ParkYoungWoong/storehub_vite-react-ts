@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { useAuthStore } from '@/store/auth'
+import Logo from '@/components/ui/Logo'
 
 export default function Login() {
   const login = useAuthStore(state => state.login)
@@ -9,8 +10,8 @@ export default function Login() {
   const [searchParams] = useSearchParams()
   const redirectTo = searchParams.get('redirectTo') ?? '/'
 
-  const [username, setUsername] = useState('admin')
-  const [password, setPassword] = useState('1234')
+  const [id, setId] = useState('admin')
+  const [password, setPassword] = useState('admin1234')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -18,7 +19,7 @@ export default function Login() {
     event.preventDefault()
     setError('')
     setLoading(true)
-    const ok = await login(username, password)
+    const ok = await login(id, password)
     setLoading(false)
     if (ok) {
       navigate(redirectTo, { replace: true })
@@ -28,47 +29,72 @@ export default function Login() {
   }
 
   return (
-    <div className="flex h-full items-center justify-center bg-slate-100 p-4">
+    <div className="relative flex min-h-full items-center justify-center overflow-hidden p-4">
+      {/* 브랜드 분위기: 우상단 그래디언트 워시 */}
+      <div className="brand-gradient pointer-events-none absolute -top-32 -right-32 size-96 rounded-full opacity-10 blur-3xl" />
+      <div className="bg-blue pointer-events-none absolute -bottom-40 -left-24 size-80 rounded-full opacity-[0.06] blur-3xl" />
+
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm space-y-5 rounded-xl bg-white p-8 shadow-sm">
-        <div className="space-y-1 text-center">
-          <p className="text-3xl">🏪</p>
-          <h1 className="text-xl font-bold text-slate-800">StoreHub 로그인</h1>
-          <p className="text-xs text-slate-400">본사 관리자 전용 대시보드</p>
+        className="ui-card ui-rise relative w-full max-w-sm overflow-hidden">
+        <div className="brand-gradient px-8 py-7 text-white">
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 place-items-center rounded-xl bg-white/95">
+              <Logo className="text-brand size-7" />
+            </span>
+            <span className="font-display text-2xl font-extrabold tracking-tight">
+              StoreHub
+            </span>
+          </div>
+          <p className="mt-3 text-sm font-medium text-white/90">
+            전국 매장 운영 대시보드
+          </p>
         </div>
 
-        <label className="block space-y-1">
-          <span className="text-sm font-medium text-slate-600">아이디</span>
-          <input
-            value={username}
-            onChange={e => setUsername(e.target.value)}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-500"
-          />
-        </label>
+        <div className="space-y-5 p-8">
+          <div>
+            <p className="text-ink text-base font-bold">운영 콘솔 로그인</p>
+            <p className="text-muted mt-0.5 text-sm">
+              본사 관리자 계정으로 접속하세요.
+            </p>
+          </div>
 
-        <label className="block space-y-1">
-          <span className="text-sm font-medium text-slate-600">비밀번호</span>
-          <input
-            type="password"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-500"
-          />
-        </label>
+          <label className="block space-y-1.5">
+            <span className="text-muted text-xs font-semibold">아이디</span>
+            <input
+              value={id}
+              onChange={e => setId(e.target.value)}
+              className="ui-input w-full px-3.5 py-2.5 text-sm"
+            />
+          </label>
 
-        {error && <p className="text-sm text-red-500">{error}</p>}
+          <label className="block space-y-1.5">
+            <span className="text-muted text-xs font-semibold">비밀번호</span>
+            <input
+              type="password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              className="ui-input w-full px-3.5 py-2.5 text-sm"
+            />
+          </label>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full rounded-md bg-slate-900 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60">
-          {loading ? '로그인 중...' : '로그인'}
-        </button>
+          {error && (
+            <p className="bg-brand/8 text-brand rounded-lg px-3 py-2 text-sm font-medium">
+              {error}
+            </p>
+          )}
 
-        <p className="text-center text-xs text-slate-400">
-          데모 계정: admin / 1234
-        </p>
+          <button
+            type="submit"
+            disabled={loading}
+            className="ui-btn ui-btn-primary w-full py-2.5 text-sm">
+            {loading ? '로그인 중...' : '로그인'}
+          </button>
+
+          <p className="font-display text-muted text-center text-xs tracking-wide">
+            DEMO / admin / 1234
+          </p>
+        </div>
       </form>
     </div>
   )

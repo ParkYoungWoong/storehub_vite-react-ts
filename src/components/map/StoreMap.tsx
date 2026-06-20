@@ -10,14 +10,20 @@ import {
 import L from 'leaflet'
 import { Link } from 'react-router'
 import type { Store } from '@/types'
+import { mapIcon } from '@/lib/leaflet'
 
-// 마커 전체가 한 화면에 보이도록 지도 범위를 맞추는 자식 컴포넌트
-function FitToMarkers({ stores }: { stores: Store[] }) {
+// 기본 지역(경기) 매장에 맞춰 초기 지도 범위를 잡는 자식 컴포넌트.
+// 마커 자체는 전부 렌더링하므로 축소/이동하면 전국 매장도 볼 수 있다.
+const DEFAULT_REGION = '경기'
+
+function FitToDefaultRegion({ stores }: { stores: Store[] }) {
   const map = useMap()
   useEffect(() => {
-    if (stores.length === 0) return
+    const regional = stores.filter(s => s.region === DEFAULT_REGION)
+    const focus = regional.length > 0 ? regional : stores
+    if (focus.length === 0) return
     const bounds = L.latLngBounds(
-      stores.map(s => [s.lat, s.lng] as [number, number])
+      focus.map(s => [s.lat, s.lng] as [number, number])
     )
     map.fitBounds(bounds, { padding: [40, 40] })
   }, [map, stores])
@@ -27,8 +33,8 @@ function FitToMarkers({ stores }: { stores: Store[] }) {
 export default function StoreMap({ stores }: { stores: Store[] }) {
   return (
     <MapContainer
-      center={[36.5, 127.8]} // 초기 중심(대한민국 중앙). 이후엔 FitToMarkers가 조정
-      zoom={7}
+      center={[37.4, 127.2]} // 초기 중심(경기 부근). 이후엔 FitToDefaultRegion이 조정
+      zoom={9}
       scrollWheelZoom
       className="h-full w-full">
       <TileLayer
@@ -38,16 +44,17 @@ export default function StoreMap({ stores }: { stores: Store[] }) {
       {stores.map(store => (
         <Marker
           key={store.id}
-          position={[store.lat, store.lng]}>
+          position={[store.lat, store.lng]}
+          icon={mapIcon}>
           <Popup>
             <div className="space-y-1">
-              <p className="font-semibold">{store.name}</p>
-              <p className="text-xs text-slate-500">
-                {store.region} · {store.manager}
+              <p className="text-ink font-semibold">{store.name}</p>
+              <p className="text-muted text-xs">
+                {store.region} / {store.manager}
               </p>
               <Link
                 to={`/stores/${store.id}`}
-                className="text-xs font-medium text-indigo-600">
+                className="text-brand text-xs font-semibold">
                 상세 보기 →
               </Link>
             </div>
@@ -55,7 +62,7 @@ export default function StoreMap({ stores }: { stores: Store[] }) {
           <Tooltip>{store.name}</Tooltip>
         </Marker>
       ))}
-      <FitToMarkers stores={stores} />
+      <FitToDefaultRegion stores={stores} />
     </MapContainer>
   )
 }
