@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router'
-import { ROLE_LABEL, useAuthStore } from '@/store/auth'
+import { ROLE_LABEL, useAuthStore } from '@/stores/auth'
 
-export default function TheHeader() {
+export default function Header() {
   const user = useAuthStore(state => state.user)
   const logout = useAuthStore(state => state.logout)
   const navigate = useNavigate()

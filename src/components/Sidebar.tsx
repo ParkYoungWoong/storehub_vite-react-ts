@@ -83,7 +83,7 @@ const navItems: {
   { to: '/map', label: '매장 지도', code: 'Field map', icon: 'pin', end: false }
 ]
 
-export default function TheSidebar() {
+export default function Sidebar() {
   return (
     <aside className="border-line bg-surface flex w-64 flex-col border-r">
       <div className="flex h-[68px] items-center gap-3 px-5">

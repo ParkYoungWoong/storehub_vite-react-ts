@@ -1,5 +1,5 @@
 import { redirect } from 'react-router'
-import { useAuthStore } from '@/store/auth'
+import { useAuthStore } from '@/stores/auth'
 
 export function requiresAuth({ request }: { request: Request }) {
   const token = useAuthStore.getState().accessToken
