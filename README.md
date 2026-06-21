@@ -5,7 +5,7 @@
 
 ## 기술 스택
 
-Vite + TypeScript + React 19(React Compiler) + Tailwind CSS + React Router(v7 Data Mode) + Zustand + TanStack Table + Recharts + React Leaflet + OpenStreetMap + json-server(가짜 REST)
+Vite + TypeScript + React 19(React Compiler) + Tailwind CSS + React Router(v7 Data Mode) + Zustand + TanStack Table + Recharts + React Leaflet + OpenStreetMap + axios + json-server(가짜 REST)
 
 ## 실행 방법
 
@@ -17,20 +17,20 @@ npm run start
 ```
 
 - 앱: http://localhost:5173
-- 가짜 API(json-server): http://localhost:3001
+- 가짜 API(json-server): http://localhost:3003
 
 따로 실행하려면 터미널 2개에서:
 
 ```bash
-npm run server   # json-server (포트 3001)
+npm run server   # json-server (포트 3003)
 npm run dev      # Vite 개발 서버
 ```
 
 ### 데모 로그인 계정
 
 ```
-아이디: admin
-비밀번호: 1234
+본사 관리자  아이디: admin    비밀번호: admin1234
+매장 매니저  아이디: heropy   비밀번호: qwer1234
 ```
 
 로그인하면 가짜 accessToken을 발급해 localStorage에 저장하고, 보호 라우트의 loader가 토큰을 검사합니다.
@@ -43,38 +43,39 @@ npm run dev      # Vite 개발 서버
                           매장 지도(다중 마커) ┘  (마커 팝업 → 상세)
 ```
 
-| 경로 | 화면 | 핵심 라이브러리 |
-| --- | --- | --- |
-| `/login` | 로그인 | Zustand(authStore) |
-| `/` | 대시보드 (KPI + 막대/파이/라인 차트) | Recharts |
-| `/stores` | 매장 목록 (검색/정렬/페이지네이션) | TanStack Table |
+| 경로          | 화면                                   | 핵심 라이브러리          |
+| ------------- | -------------------------------------- | ------------------------ |
+| `/login`      | 로그인                                 | Zustand(authStore)       |
+| `/`           | 대시보드 (KPI + 막대/파이/라인 차트)   | Recharts                 |
+| `/stores`     | 매장 목록 (검색/정렬/페이지네이션)     | TanStack Table           |
 | `/stores/:id` | 매장 상세 (단일 마커 지도 + 월별 차트) | React Leaflet + Recharts |
-| `/map` | 전국 지도 (다중 마커 + 팝업) | React Leaflet + OSM |
+| `/map`        | 전국 지도 (다중 마커 + 팝업)           | React Leaflet + OSM      |
 
 ## 폴더 구조
 
 ```
 src/
   routes/
-    index.tsx          createBrowserRouter (라우트 정의)
-    layouts/Default.tsx 보호 레이아웃(사이드바+헤더+Outlet)
-    loaders/           requiresAuth(가드), stores(데이터 로더)
-    pages/             Login, Dashboard, StoreList, StoreDetail, MapView, NotFound
+    index.tsx            createBrowserRouter (라우트 정의)
+    layouts/Default.tsx  보호 레이아웃(사이드바+헤더+Outlet)
+    loaders/             requiresAuth(인증 가드), stores(매장 데이터 로더, axios 직접 호출)
+    pages/               Login, Dashboard, StoreList, StoreDetail, MapView, NotFound
   components/
-    TheSidebar, TheHeader
-    table/StoreTable          TanStack Table
-    charts/                   RegionBar, RegionPie, MonthlyLine
-    map/                      StoreMap(다중), SingleMarkerMap(단일)
-    ui/                       Panel, StatusBadge, Spinner, RouteError
-  store/auth.ts        Zustand 인증 스토어(persist)
-  api/                 client(fetch 래퍼), store(매장 API)
-  lib/                 aggregate(집계), format(금액 포맷), leaflet(마커 아이콘 설정)
-  types.ts             공용 타입
+    Sidebar, Header
+    table/StoreTable     TanStack Table
+    charts/              RegionBarChart, RegionPieChart, MonthlyLineChart
+    map/                 StoreMap(다중 마커), SingleMarkerMap(단일 마커)
+    ui/                  Logo, Panel, StatusBadge, Spinner
+  stores/auth.ts         Zustand 인증 스토어(persist)
+  api/client.ts          axios 인스턴스(baseURL = json-server)
+  lib/                   aggregate(집계), format(금액 포맷), leaflet(마커 아이콘 설정)
+  utils/                 delay 등 공용 헬퍼
+  types.ts               공용 타입
 ```
 
 ## 가짜 데이터
 
-`db.json`에 전국 약 41개 매장(각 최근 12개월 매출)이 들어 있습니다.
+`db.json`에 전국 41개 매장(각 최근 12개월 매출)이 들어 있습니다.
 데이터를 다시 만들려면:
 
 ```bash
