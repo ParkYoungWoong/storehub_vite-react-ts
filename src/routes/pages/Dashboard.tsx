@@ -2,6 +2,7 @@ import { useLoaderData } from 'react-router'
 import type { dashboardLoader } from '@/routes/loaders/stores'
 import { formatEok } from '@/lib/format'
 import Panel from '@/components/ui/Panel'
+import PageHeader from '@/components/ui/PageHeader'
 import Logo from '@/components/ui/Logo'
 import RegionBarChart from '@/components/charts/RegionBarChart'
 import RegionPieChart from '@/components/charts/RegionPieChart'
@@ -62,15 +63,11 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <header className="border-line border-b pb-5">
-        <p className="ui-eyebrow text-brand text-xs">Overview</p>
-        <h1 className="font-display text-ink mt-1.5 text-2xl font-extrabold tracking-tight">
-          대시보드
-        </h1>
-        <p className="text-muted mt-1 text-sm">
-          전국 매장 운영 현황을 한눈에 확인하세요.
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="Overview"
+        title="대시보드"
+        description="전국 매장 운영 현황을 한눈에 확인하세요."
+      />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <KpiCard

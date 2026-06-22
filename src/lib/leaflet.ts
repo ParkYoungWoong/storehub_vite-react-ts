@@ -11,3 +11,6 @@ export const mapIcon = L.divIcon({
   popupAnchor: [0, -9], // 팝업이 뜨는 위치(기준점 대비). 위로 9px 올려 마커 위쪽에 표시.
   tooltipAnchor: [10, 0] // 툴팁 위치(기준점 대비). 오른쪽으로 10px.
 })
+
+// 지도 타일(배경 이미지) 주소. OpenStreetMap 무료 타일. 두 지도 컴포넌트가 공용으로 쓴다.
+export const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'

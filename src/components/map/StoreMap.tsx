@@ -10,7 +10,7 @@ import {
 import L from 'leaflet'
 import { Link } from 'react-router'
 import type { Store } from '@/types'
-import { mapIcon } from '@/lib/leaflet'
+import { mapIcon, TILE_URL } from '@/lib/leaflet'
 
 // 기본 지역(경기) 매장에 맞춰 초기 지도 범위를 잡는 자식 컴포넌트.
 // 마커 자체는 전부 렌더링하므로 축소/이동하면 전국 매장도 볼 수 있다.
@@ -37,10 +37,7 @@ export default function StoreMap({ stores }: { stores: Store[] }) {
       zoom={9}
       scrollWheelZoom
       className="h-full w-full">
-      <TileLayer
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      />
+      <TileLayer url={TILE_URL} />
       {stores.map(store => (
         <Marker
           key={store.id}

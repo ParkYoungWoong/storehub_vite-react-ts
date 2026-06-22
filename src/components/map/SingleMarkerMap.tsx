@@ -1,6 +1,6 @@
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
 import type { Store } from '@/types'
-import { mapIcon } from '@/lib/leaflet'
+import { mapIcon, TILE_URL } from '@/lib/leaflet'
 
 // 매장 상세용 단일 마커 지도
 export default function SingleMarkerMap({ store }: { store: Store }) {
@@ -10,10 +10,7 @@ export default function SingleMarkerMap({ store }: { store: Store }) {
       zoom={16}
       scrollWheelZoom
       className="h-full w-full">
-      <TileLayer
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      />
+      <TileLayer url={TILE_URL} />
       <Marker
         position={[store.lat, store.lng]}
         icon={mapIcon}>
