@@ -58,17 +58,17 @@ src/
   routes/
     index.tsx            createBrowserRouter (라우트 정의)
     layouts/Default.tsx  보호 레이아웃(사이드바+헤더+Outlet)
-    loaders/             requiresAuth(인증 가드), stores(매장 데이터 로더, axios 직접 호출)
+    loaders/             requiresAuth(인증 가드), stores(대시보드/매장 데이터 로더, axios 직접 호출)
     pages/               Login, Dashboard, StoreList, StoreDetail, MapView, NotFound
   components/
     Sidebar, Header
     table/StoreTable     TanStack Table
     charts/              RegionBarChart, RegionPieChart, MonthlyLineChart
     map/                 StoreMap(다중 마커), SingleMarkerMap(단일 마커)
-    ui/                  Logo, Panel, StatusBadge, Spinner
+    ui/                  Logo, NavIcon, Panel, StatusBadge
   stores/auth.ts         Zustand 인증 스토어(persist)
   api/client.ts          axios 인스턴스(baseURL = json-server)
-  lib/                   aggregate(집계), format(금액 포맷), leaflet(마커 아이콘 설정)
+  lib/                   format(금액 포맷), leaflet(마커 아이콘 설정)
   utils/                 delay 등 공용 헬퍼
   types.ts               공용 타입
 ```
