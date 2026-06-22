@@ -12,7 +12,7 @@ TanStack Table은 **표에 기능(정렬, 검색, 페이지 나누기)을 붙여
 ## 어디에 있나요?
 
 ```
-src/components/table/StoreTable.tsx
+src/components/table/StoreTable.jsx
 ```
 
 ## 설치와 import
@@ -27,7 +27,7 @@ npm install @tanstack/react-table
 
 ### import
 
-```tsx
+```jsx
 import {
   useReactTable,
   createColumnHelper,
@@ -35,15 +35,13 @@ import {
   getSortedRowModel,
   getFilteredRowModel,
   getPaginationRowModel,
-  flexRender,
-  type SortingState
+  flexRender
 } from '@tanstack/react-table'
 ```
 
 - `useReactTable`, `createColumnHelper`: 테이블/컬럼 만들기
 - `get...RowModel`: 기본/정렬/검색/페이지 기능 켜기 (필요한 것만 넣는다)
 - `flexRender`: 헤더와 셀을 화면에 그리기
-- `SortingState`: 정렬 상태를 담는 타입(TypeScript)
 
 ## 핵심 코드 뜯어보기
 
@@ -51,8 +49,8 @@ import {
 
 ### 1단계 - 컬럼(열) 정의
 
-```tsx
-const columnHelper = createColumnHelper<Store>()
+```jsx
+const columnHelper = createColumnHelper()
 
 const columns = [
   columnHelper.accessor('name', { header: '매장명' }),
@@ -69,7 +67,7 @@ const columns = [
 
 ### 2단계 - 테이블 만들기
 
-```tsx
+```jsx
 const table = useReactTable({
   data, // 보여줄 데이터 배열
   columns, // 위에서 정의한 열
@@ -85,7 +83,7 @@ const table = useReactTable({
 
 ### 3단계 - 화면에 그리기
 
-```tsx
+```jsx
 <tbody>
   {table.getRowModel().rows.map(row => (
     <tr key={row.id}>
@@ -111,7 +109,7 @@ const table = useReactTable({
 4. **그릴 행은 항상 `table.getRowModel().rows` 에서 가져온다**: 원본 `data` 가 아니라, 가공된 결과를 그린다.
 5. **`flexRender` 로 헤더와 셀을 그린다**.
 
-> 참고: 실제 `StoreTable.tsx` 에는 검색어를 URL(`?q=`)과 맞추고 한글 입력(IME)을 처리하는 코드가 더 있습니다.
+> 참고: 실제 `StoreTable.jsx` 에는 검색어를 URL(`?q=`)과 맞추고 한글 입력(IME)을 처리하는 코드가 더 있습니다.
 > 표의 핵심 흐름만 보려면 위 3단계에 집중하세요.
 
 ## 직접 바꿔보기

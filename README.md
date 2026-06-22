@@ -3,9 +3,11 @@
 프랜차이즈 본사 관리자가 전국 지점의 위치/매출/현황을 보는 내부 대시보드 예제입니다.
 커리큘럼 2일차 기술을 하나의 앱에서 실습하도록 구성했습니다.
 
+> 이 `js` 브랜치는 TypeScript를 걷어낸 **순수 JavaScript 버전**입니다 (수강생용). TypeScript 버전은 `main` 브랜치를 참고하세요.
+
 ## 기술 스택
 
-Vite + TypeScript + React 19(React Compiler) + Tailwind CSS + React Router(v7 Data Mode) + Zustand + TanStack Table + Recharts + React Leaflet + OpenStreetMap + axios + json-server(가짜 REST)
+Vite + JavaScript + React 19(React Compiler) + Tailwind CSS + React Router(v7 Data Mode) + Zustand + TanStack Table + Recharts + React Leaflet + OpenStreetMap + axios + json-server(가짜 REST)
 
 ## 실행 방법
 
@@ -56,8 +58,8 @@ npm run watch-dev      # Vite 개발 서버
 ```
 src/
   routes/
-    index.tsx            createBrowserRouter (라우트 정의)
-    layouts/Default.tsx  보호 레이아웃(사이드바+헤더+Outlet)
+    index.jsx            createBrowserRouter (라우트 정의)
+    layouts/Default.jsx  보호 레이아웃(사이드바+헤더+Outlet)
     loaders/             requiresAuth(인증 가드), stores(대시보드/매장 데이터 로더, axios 직접 호출)
     pages/               Login, Dashboard, StoreList, StoreDetail, MapView, NotFound
   components/
@@ -66,11 +68,10 @@ src/
     charts/              RegionBarChart, RegionPieChart, MonthlyLineChart
     map/                 StoreMap(다중 마커), SingleMarkerMap(단일 마커)
     ui/                  Logo, NavIcon, PageHeader, Panel, StatusBadge
-  stores/auth.ts         Zustand 인증 스토어(persist)
-  api/client.ts          axios 인스턴스(baseURL = json-server)
+  stores/auth.js         Zustand 인증 스토어(persist)
+  api/client.js          axios 인스턴스(baseURL = json-server)
   lib/                   format(금액 포맷), leaflet(마커 아이콘/타일 주소)
   utils/                 delay 등 공용 헬퍼
-  types.ts               공용 타입
 guides/                  핵심 라이브러리 주제별 학습 문서(recharts/react-leaflet/tanstack-table)
 ```
 

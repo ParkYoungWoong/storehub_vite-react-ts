@@ -13,9 +13,9 @@ React Leaflet은 React에서 **지도를 그리는 라이브러리**입니다. (
 ## 어디에 있나요?
 
 ```
-src/components/map/SingleMarkerMap.tsx   단일 마커
-src/components/map/StoreMap.tsx          다중 마커
-src/lib/leaflet.ts                       커스텀 마커 모양(mapIcon)
+src/components/map/SingleMarkerMap.jsx   단일 마커
+src/components/map/StoreMap.jsx          다중 마커
+src/lib/leaflet.js                       커스텀 마커 모양(mapIcon)
 ```
 
 ## 설치와 import
@@ -24,19 +24,17 @@ src/lib/leaflet.ts                       커스텀 마커 모양(mapIcon)
 
 ```bash
 npm install react-leaflet leaflet
-npm install -D @types/leaflet
 ```
 
 - `react-leaflet`: React용 지도 컴포넌트 (우리가 직접 쓰는 것)
 - `leaflet`: 실제 지도 엔진. react-leaflet 이 내부에서 사용하므로 **같이 설치해야** 한다.
-- `@types/leaflet`: 타입(TypeScript) 정보, 개발용(`-D`)
 
 (이 프로젝트 기준 버전: `react-leaflet ^5.0.0`, `leaflet ^1.9.4`)
 
 ### import
 
-```tsx
-// 지도 CSS - 이거 빼먹으면 지도가 깨져 보입니다! (앱 진입부 main.tsx 에서 한 번만)
+```jsx
+// 지도 CSS - 이거 빼먹으면 지도가 깨져 보입니다! (앱 진입부 main.jsx 에서 한 번만)
 import 'leaflet/dist/leaflet.css'
 
 // 단일 마커 지도 (SingleMarkerMap)
@@ -58,7 +56,7 @@ import L from 'leaflet' // 좌표 범위 계산(latLngBounds) 등에 사용
 
 가장 단순한 단일 마커 지도(`SingleMarkerMap`)가 지도의 기본 뼈대입니다.
 
-```tsx
+```jsx
 <MapContainer
   center={[store.lat, store.lng]}
   zoom={16}
@@ -100,7 +98,7 @@ y=1 [   ]  [   ]
 
 마커를 여러 개 찍으려면 배열을 `map` 으로 돌려 `Marker` 를 여러 개 만들면 됩니다. (`StoreMap`)
 
-```tsx
+```jsx
 {
   stores.map(store => (
     <Marker
@@ -114,7 +112,7 @@ y=1 [   ]  [   ]
 }
 ```
 
-`mapIcon` 은 기본 파란 핀 대신 **HTML/CSS로 직접 그린 커스텀 마커**입니다. `src/lib/leaflet.ts` 에 한 번만 정의해 두고 가져다 씁니다.
+`mapIcon` 은 기본 파란 핀 대신 **HTML/CSS로 직접 그린 커스텀 마커**입니다. `src/lib/leaflet.js` 에 한 번만 정의해 두고 가져다 씁니다.
 
 ## 꼭 기억할 포인트
 
@@ -129,6 +127,6 @@ y=1 [   ]  [   ]
 
 ## 직접 바꿔보기
 
-- `SingleMarkerMap.tsx` 의 `zoom={16}` 을 `10` 으로 바꿔 더 멀리서 보기
+- `SingleMarkerMap.jsx` 의 `zoom={16}` 을 `10` 으로 바꿔 더 멀리서 보기
 - `Popup` 안의 내용을 매장명 대신 매장명 + 지역으로 바꿔보기
 - `center` 좌표를 다른 도시 좌표로 바꿔 처음 보이는 위치 바꿔보기

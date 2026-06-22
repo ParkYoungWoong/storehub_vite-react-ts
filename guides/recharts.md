@@ -14,9 +14,9 @@ Recharts는 React에서 막대, 파이, 라인 같은 **차트를 그리는 라�
 ## 어디에 있나요?
 
 ```
-src/components/charts/RegionBarChart.tsx     막대
-src/components/charts/RegionPieChart.tsx     파이
-src/components/charts/MonthlyLineChart.tsx   라인
+src/components/charts/RegionBarChart.jsx     막대
+src/components/charts/RegionPieChart.jsx     파이
+src/components/charts/MonthlyLineChart.jsx   라인
 ```
 
 ## 설치와 import
@@ -33,7 +33,7 @@ npm install recharts
 
 필요한 "부품"만 `recharts` 에서 골라 가져옵니다. 차트 종류마다 부품이 조금씩 다릅니다.
 
-```tsx
+```jsx
 // 막대 차트 (RegionBarChart)
 import {
   BarChart,
@@ -72,7 +72,7 @@ import {
 차트 하나의 뼈대만 보면 이렇게 단순합니다. (실제 파일에는 색/스타일 코드가 더 있지만,
 핵심은 아래가 전부입니다.)
 
-```tsx
+```jsx
 <ResponsiveContainer
   width="100%"
   height={300}>
@@ -95,14 +95,14 @@ import {
 
 파이와 라인도 **똑같은 조립 방식**이고, 데이터 부품 이름만 다릅니다.
 
-```tsx
+```jsx
 // 파이: PieChart 안에 Pie 를 넣고, 값은 value / 이름표는 name 으로 지정
 <PieChart>
   <Pie data={data} dataKey="value" nameKey="name" />
 </PieChart>
 ```
 
-```tsx
+```jsx
 // 라인: LineChart 안에 Line 을 넣고, 값은 value 로 지정
 <LineChart data={data}>
   <Line dataKey="value" />
@@ -119,6 +119,6 @@ import {
 
 ## 직접 바꿔보기
 
-- `RegionBarChart.tsx` 의 `<Bar ... fill="url(#brandBar)" />` 를 `fill="#22c55e"` 로 바꿔 막대 색을 바꿔보기
+- `RegionBarChart.jsx` 의 `<Bar ... fill="url(#brandBar)" />` 를 `fill="#22c55e"` 로 바꿔 막대 색을 바꿔보기
 - `height={300}` 을 `400` 으로 키워보기
 - 라인 차트 `<Line type="monotone" .../>` 의 `type` 을 `"linear"` 로 바꿔 곡선 vs 직선 비교해보기
