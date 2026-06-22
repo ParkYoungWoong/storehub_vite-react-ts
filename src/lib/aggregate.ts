@@ -17,13 +17,13 @@ export interface RegionSales {
 // 핵심은 Map 을 이용한 "그룹별 누적(group-by)" 패턴이다.
 //   key   = 지역명(store.region)
 //   value = 그 지역에 속한 매장들의 매출 총합
-// map.get(region) ?? 0 :
-//   해당 지역이 처음 등장하면 get 결과가 undefined 이므로, ?? 0 으로 0 을
+// map.get(region) || 0 :
+//   해당 지역이 처음 등장하면 get 결과가 undefined 이므로, || 0 으로 0 을
 //   시작값 삼아 더한다. (처음 보는 키를 안전하게 0 부터 누적하는 관용 표현)
 export function aggregateByRegion(stores: Store[]): RegionSales[] {
   const map = new Map<string, number>()
   for (const store of stores) {
-    map.set(store.region, (map.get(store.region) ?? 0) + storeTotalSales(store))
+    map.set(store.region, (map.get(store.region) || 0) + storeTotalSales(store))
   }
   // [...map.entries()] : Map 을 [key, value] 튜플 배열로 펼친다.
   // 이어서 차트가 쓰기 좋은 { region, total } 객체로 바꾸고, total 내림차순 정렬.
@@ -46,7 +46,7 @@ export function aggregateByMonth(stores: Store[]): MonthlyTotal[] {
   const map = new Map<string, number>()
   for (const store of stores) {
     for (const s of store.monthlySales) {
-      map.set(s.month, (map.get(s.month) ?? 0) + s.amount)
+      map.set(s.month, (map.get(s.month) || 0) + s.amount)
     }
   }
   // month 는 'YYYY-MM' 형식 문자열이라 사전순(localeCompare) 정렬이 곧 시간순이 된다.

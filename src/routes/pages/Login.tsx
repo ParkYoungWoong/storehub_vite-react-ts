@@ -8,7 +8,7 @@ export default function Login() {
   const navigate = useNavigate()
   // 가드가 넘겨준 redirectTo(원래 가려던 경로). 없으면 대시보드로.
   const [searchParams] = useSearchParams()
-  const redirectTo = searchParams.get('redirectTo') ?? '/'
+  const redirectTo = searchParams.get('redirectTo') || '/'
 
   const [id, setId] = useState('admin')
   const [password, setPassword] = useState('admin1234')

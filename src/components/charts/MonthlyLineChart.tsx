@@ -41,8 +41,8 @@ export default function MonthlyLineChart({
   color,
   valueFormatter
 }: Props) {
-  const stroke = color ?? 'url(#brandLine)'
-  const dotColor = color ?? '#4f46e5'
+  const stroke = color || 'url(#brandLine)'
+  const dotColor = color || '#4f46e5'
 
   return (
     <ResponsiveContainer

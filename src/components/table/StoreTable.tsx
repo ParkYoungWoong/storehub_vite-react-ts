@@ -40,7 +40,7 @@ export default function StoreTable({ data }: { data: Store[] }) {
   const navigate = useNavigate()
   // 검색어를 URL 쿼리스트링(?q=)과 동기화 -> 새로고침/공유에도 유지
   const [searchParams, setSearchParams] = useSearchParams()
-  const urlQuery = searchParams.get('q') ?? ''
+  const urlQuery = searchParams.get('q') || ''
   // 입력값은 로컬 state로 제어한다. URL 값을 input value로 바로 쓰면
   // 한글 IME 조합 중 value가 재설정되어 조합이 깨진다('안녕' -> 'ㅇㅏㄴㄴㅕㅇ').
   const [query, setQuery] = useState(urlQuery)
@@ -145,7 +145,7 @@ export default function StoreTable({ data }: { data: Store[] }) {
                     <span className="text-brand">
                       {{ asc: ' ↑', desc: ' ↓' }[
                         header.column.getIsSorted() as string
-                      ] ?? ''}
+                      ] || ''}
                     </span>
                   </th>
                 ))}
