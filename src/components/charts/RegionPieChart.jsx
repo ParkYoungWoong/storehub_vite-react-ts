@@ -7,7 +7,6 @@ import {
   ResponsiveContainer
 } from 'recharts'
 import { formatEok } from '@/lib/format'
-import type { PieDatum } from '@/types'
 
 // 브랜드 + 보조 팔레트
 const COLORS = [
@@ -29,7 +28,7 @@ const tooltipStyle = {
   padding: '8px 12px'
 }
 
-export default function RegionPieChart({ data }: { data: PieDatum[] }) {
+export default function RegionPieChart({ data }) {
   return (
     <ResponsiveContainer
       width="100%"

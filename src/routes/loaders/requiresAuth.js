@@ -1,7 +1,7 @@
 import { redirect } from 'react-router'
 import { useAuthStore } from '@/stores/auth'
 
-export function requiresAuth({ request }: { request: Request }) {
+export function requiresAuth({ request }) {
   const token = useAuthStore.getState().accessToken
   if (!token) {
     const url = new URL(request.url)

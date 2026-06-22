@@ -1,12 +1,9 @@
 import { useLoaderData } from 'react-router'
-import type { storesLoader } from '@/routes/loaders/stores'
 import StoreTable from '@/components/table/StoreTable'
 import PageHeader from '@/components/ui/PageHeader'
 
-type LoaderData = Awaited<ReturnType<typeof storesLoader>>
-
 export default function StoreList() {
-  const { stores } = useLoaderData() as LoaderData
+  const { stores } = useLoaderData()
 
   return (
     <div className="space-y-5">

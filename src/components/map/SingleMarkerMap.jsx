@@ -1,9 +1,8 @@
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
-import type { Store } from '@/types'
 import { mapIcon, TILE_URL } from '@/lib/leaflet'
 
 // 매장 상세용 단일 마커 지도
-export default function SingleMarkerMap({ store }: { store: Store }) {
+export default function SingleMarkerMap({ store }) {
   return (
     <MapContainer
       center={[store.lat, store.lng]}

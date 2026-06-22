@@ -3,4 +3,4 @@ import 'leaflet/dist/leaflet.css'
 import './index.css'
 import Router from './routes'
 
-createRoot(document.getElementById('root')!).render(<Router />)
+createRoot(document.getElementById('root')).render(<Router />)

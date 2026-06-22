@@ -1,4 +1,4 @@
-export default function Logo({ className = '' }: { className?: string }) {
+export default function Logo({ className = '' }) {
   return (
     <svg
       viewBox="0 0 48 48"

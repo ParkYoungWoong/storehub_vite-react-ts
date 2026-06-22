@@ -1,12 +1,9 @@
 import { useLoaderData } from 'react-router'
-import type { storesLoader } from '@/routes/loaders/stores'
 import StoreMap from '@/components/map/StoreMap'
 import PageHeader from '@/components/ui/PageHeader'
 
-type LoaderData = Awaited<ReturnType<typeof storesLoader>>
-
 export default function MapView() {
-  const { stores } = useLoaderData() as LoaderData
+  const { stores } = useLoaderData()
 
   return (
     <div className="flex h-full flex-col space-y-5">

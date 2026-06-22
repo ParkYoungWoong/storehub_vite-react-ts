@@ -1,14 +1,13 @@
 import {
-  BarChart,
-  Bar,
+  LineChart,
+  Line,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   ResponsiveContainer
 } from 'recharts'
-import type { RegionSales } from '@/types'
-import { compactWon, formatEok } from '@/lib/format'
+import { compactWon } from '@/lib/format'
 
 const axisTick = {
   fontFamily: "'Hanken Grotesk', sans-serif",
@@ -24,21 +23,26 @@ const tooltipStyle = {
   padding: '8px 12px'
 }
 
-export default function RegionBarChart({ data }: { data: RegionSales[] }) {
+// 월별 추이 라인 차트 (대시보드 전체 추이 / 매장 상세 양쪽에서 재사용)
+// color 미지정 시 브랜드 그래디언트 스트로크 사용
+export default function MonthlyLineChart({ data, color, valueFormatter }) {
+  const stroke = color || 'url(#brandLine)'
+  const dotColor = color || '#4f46e5'
+
   return (
     <ResponsiveContainer
       width="100%"
       height={300}>
-      <BarChart
+      <LineChart
         data={data}
         margin={{ top: 10, right: 10, left: 0, bottom: 5 }}>
         <defs>
           <linearGradient
-            id="brandBar"
+            id="brandLine"
             x1="0"
             y1="0"
-            x2="0"
-            y2="1">
+            x2="1"
+            y2="0">
             <stop
               offset="0%"
               stopColor="#4f46e5"
@@ -54,10 +58,11 @@ export default function RegionBarChart({ data }: { data: RegionSales[] }) {
           vertical={false}
         />
         <XAxis
-          dataKey="region"
+          dataKey="label"
           tick={axisTick}
           axisLine={{ stroke: '#e7e9ee' }}
           tickLine={false}
+          tickFormatter={label => label.slice(2)}
         />
         <YAxis
           width={44}
@@ -67,20 +72,26 @@ export default function RegionBarChart({ data }: { data: RegionSales[] }) {
           tickFormatter={v => compactWon(Number(v))}
         />
         <Tooltip
-          formatter={value => formatEok(Number(value))}
+          formatter={value =>
+            valueFormatter
+              ? valueFormatter(Number(value))
+              : Number(value).toLocaleString('ko-KR')
+          }
           contentStyle={tooltipStyle}
           labelStyle={{ color: '#17181a', fontWeight: 700, marginBottom: 2 }}
           itemStyle={{ color: '#3f444b' }}
-          cursor={{ fill: 'rgba(79,70,229,0.05)' }}
+          cursor={{ stroke: '#d8dce3', strokeWidth: 1 }}
         />
-        <Bar
-          dataKey="total"
+        <Line
+          type="monotone"
+          dataKey="value"
           name="매출"
-          fill="url(#brandBar)"
-          radius={[6, 6, 0, 0]}
-          maxBarSize={44}
+          stroke={stroke}
+          strokeWidth={3}
+          dot={{ r: 3, fill: dotColor, strokeWidth: 0 }}
+          activeDot={{ r: 6, fill: '#fff', stroke: dotColor, strokeWidth: 3 }}
         />
-      </BarChart>
+      </LineChart>
     </ResponsiveContainer>
   )
 }

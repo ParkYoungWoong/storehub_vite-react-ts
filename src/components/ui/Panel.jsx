@@ -1,10 +1,4 @@
-interface PanelProps {
-  title?: string
-  className?: string
-  children: React.ReactNode
-}
-
-export default function Panel({ title, className = '', children }: PanelProps) {
+export default function Panel({ title, className = '', children }) {
   return (
     <section className={`ui-card p-5 ${className}`}>
       {title && (

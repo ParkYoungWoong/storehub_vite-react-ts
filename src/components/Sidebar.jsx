@@ -1,15 +1,8 @@
 import { NavLink } from 'react-router'
 import Logo from '@/components/ui/Logo'
-import NavIcon, { type IconName } from '@/components/ui/NavIcon'
+import NavIcon from '@/components/ui/NavIcon'
 
-interface NavItem {
-  to: string
-  label: string
-  code: string
-  icon: IconName
-}
-
-const navItems: NavItem[] = [
+const navItems = [
   {
     to: '/',
     label: '대시보드',

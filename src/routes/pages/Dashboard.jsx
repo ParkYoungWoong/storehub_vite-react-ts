@@ -1,5 +1,4 @@
 import { useLoaderData } from 'react-router'
-import type { dashboardLoader } from '@/routes/loaders/stores'
 import { formatEok } from '@/lib/format'
 import Panel from '@/components/ui/Panel'
 import PageHeader from '@/components/ui/PageHeader'
@@ -8,21 +7,7 @@ import RegionBarChart from '@/components/charts/RegionBarChart'
 import RegionPieChart from '@/components/charts/RegionPieChart'
 import MonthlyLineChart from '@/components/charts/MonthlyLineChart'
 
-type LoaderData = Awaited<ReturnType<typeof dashboardLoader>>
-
-function KpiCard({
-  label,
-  value,
-  code,
-  hero = false,
-  index = 0
-}: {
-  label: string
-  value: string
-  code: string
-  hero?: boolean
-  index?: number
-}) {
+function KpiCard({ label, value, code, hero = false, index = 0 }) {
   return (
     <div
       className={`ui-card ui-lift ui-rise relative overflow-hidden p-5 ${
@@ -53,7 +38,7 @@ function KpiCard({
 }
 
 export default function Dashboard() {
-  const { dashboard } = useLoaderData() as LoaderData
+  const { dashboard } = useLoaderData()
 
   // 월별 추이: 공유 라인차트(StoreDetail 과 같이 씀)의 prop 모양에 맞추는 어댑터
   const monthly = dashboard.monthlySales.map(m => ({

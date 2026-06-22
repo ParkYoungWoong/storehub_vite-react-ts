@@ -7,14 +7,12 @@ import {
   getSortedRowModel,
   getPaginationRowModel,
   flexRender,
-  createColumnHelper,
-  type SortingState
+  createColumnHelper
 } from '@tanstack/react-table'
-import type { Store } from '@/types'
 import { formatEok } from '@/lib/format'
 import StatusBadge from '@/components/ui/StatusBadge'
 
-const columnHelper = createColumnHelper<Store>()
+const columnHelper = createColumnHelper()
 
 const columns = [
   columnHelper.accessor('name', { header: '매장명' }),
@@ -34,7 +32,7 @@ const columns = [
   })
 ]
 
-export default function StoreTable({ data }: { data: Store[] }) {
+export default function StoreTable({ data }) {
   const navigate = useNavigate()
   // 검색어를 URL 쿼리스트링(?q=)과 동기화 -> 새로고침/공유에도 유지
   const [searchParams, setSearchParams] = useSearchParams()
@@ -43,7 +41,7 @@ export default function StoreTable({ data }: { data: Store[] }) {
   // 한글 IME 조합 중 value가 재설정되어 조합이 깨진다('안녕' -> 'ㅇㅏㄴㄴㅕㅇ').
   const [query, setQuery] = useState(urlQuery)
   const composingRef = useRef(false)
-  const [sorting, setSorting] = useState<SortingState>([])
+  const [sorting, setSorting] = useState([])
 
   // 뒤로가기/링크 등 외부에서 URL(q)이 바뀌면 입력값도 맞춘다. 조합 중에는 건너뛴다.
   useEffect(() => {
@@ -65,7 +63,7 @@ export default function StoreTable({ data }: { data: Store[] }) {
   })
 
   // 확정된 검색어를 URL에 반영 (조합이 끝났거나 IME가 아닌 입력일 때만 호출)
-  function applyFilter(value: string) {
+  function applyFilter(value) {
     setSearchParams(
       prev => {
         if (value) prev.set('q', value)
@@ -77,7 +75,7 @@ export default function StoreTable({ data }: { data: Store[] }) {
     table.setPageIndex(0) // 검색 시 첫 페이지로
   }
 
-  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+  function handleChange(event) {
     const value = event.target.value
     setQuery(value)
     // IME 조합 중에는 URL 갱신을 미뤄 input value 재설정으로 조합이 깨지지 않게 한다.
@@ -88,9 +86,7 @@ export default function StoreTable({ data }: { data: Store[] }) {
     composingRef.current = true
   }
 
-  function handleCompositionEnd(
-    event: React.CompositionEvent<HTMLInputElement>
-  ) {
+  function handleCompositionEnd(event) {
     composingRef.current = false
     applyFilter(event.currentTarget.value)
   }
@@ -140,9 +136,8 @@ export default function StoreTable({ data }: { data: Store[] }) {
                       header.getContext()
                     )}
                     <span className="text-brand">
-                      {{ asc: ' ↑', desc: ' ↓' }[
-                        header.column.getIsSorted() as string
-                      ] || ''}
+                      {{ asc: ' ↑', desc: ' ↓' }[header.column.getIsSorted()] ||
+                        ''}
                     </span>
                   </th>
                 ))}

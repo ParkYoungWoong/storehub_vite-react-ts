@@ -1,14 +1,11 @@
 import { Link, useLoaderData } from 'react-router'
-import type { storeDetailLoader } from '@/routes/loaders/stores'
 import { formatEok, formatManwon } from '@/lib/format'
 import Panel from '@/components/ui/Panel'
 import StatusBadge from '@/components/ui/StatusBadge'
 import SingleMarkerMap from '@/components/map/SingleMarkerMap'
 import MonthlyLineChart from '@/components/charts/MonthlyLineChart'
 
-type LoaderData = Awaited<ReturnType<typeof storeDetailLoader>>
-
-function Info({ label, value }: { label: string; value: string }) {
+function Info({ label, value }) {
   return (
     <div>
       <dt className="text-muted text-xs font-medium">{label}</dt>
@@ -18,7 +15,7 @@ function Info({ label, value }: { label: string; value: string }) {
 }
 
 export default function StoreDetail() {
-  const { store } = useLoaderData() as LoaderData
+  const { store } = useLoaderData()
   const monthly = store.monthlySales.map(m => ({
     label: m.month,
     value: m.amount

@@ -1,6 +1,4 @@
-export type IconName = 'grid' | 'list' | 'pin'
-
-export default function NavIcon({ name }: { name: IconName }) {
+export default function NavIcon({ name }) {
   const common = {
     width: 20,
     height: 20,
@@ -8,8 +6,8 @@ export default function NavIcon({ name }: { name: IconName }) {
     fill: 'none',
     stroke: 'currentColor',
     strokeWidth: 1.8,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round'
   }
   if (name === 'grid')
     return (
