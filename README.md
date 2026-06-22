@@ -13,7 +13,7 @@ Vite + TypeScript + React 19(React Compiler) + Tailwind CSS + React Router(v7 Da
 npm install
 
 # json-server(가짜 API)와 Vite 개발 서버를 한 번에 실행
-npm run start
+npm run dev
 ```
 
 - 앱: http://localhost:5173
@@ -22,8 +22,8 @@ npm run start
 따로 실행하려면 터미널 2개에서:
 
 ```bash
-npm run server   # json-server (포트 3003)
-npm run dev      # Vite 개발 서버
+npm run watch-server   # json-server (포트 3003)
+npm run watch-dev      # Vite 개발 서버
 ```
 
 ### 데모 로그인 계정
@@ -65,13 +65,22 @@ src/
     table/StoreTable     TanStack Table
     charts/              RegionBarChart, RegionPieChart, MonthlyLineChart
     map/                 StoreMap(다중 마커), SingleMarkerMap(단일 마커)
-    ui/                  Logo, NavIcon, Panel, StatusBadge
+    ui/                  Logo, NavIcon, PageHeader, Panel, StatusBadge
   stores/auth.ts         Zustand 인증 스토어(persist)
   api/client.ts          axios 인스턴스(baseURL = json-server)
-  lib/                   format(금액 포맷), leaflet(마커 아이콘 설정)
+  lib/                   format(금액 포맷), leaflet(마커 아이콘/타일 주소)
   utils/                 delay 등 공용 헬퍼
   types.ts               공용 타입
+guides/                  핵심 라이브러리 주제별 학습 문서(recharts/react-leaflet/tanstack-table)
 ```
+
+## 학습 가이드
+
+핵심 라이브러리는 `guides/` 폴더에 주제별 문서로 정리돼 있습니다. 초급자 기준으로 핵심 코드만 발췌해 설명합니다.
+
+- [guides/recharts.md](./guides/recharts.md) - 차트 (대시보드 막대/파이/라인)
+- [guides/react-leaflet.md](./guides/react-leaflet.md) - 지도 (매장 상세/전국 지도)
+- [guides/tanstack-table.md](./guides/tanstack-table.md) - 표 (매장 목록 테이블)
 
 ## 가짜 데이터
 
