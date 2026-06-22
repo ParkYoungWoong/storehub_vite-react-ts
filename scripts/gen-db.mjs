@@ -102,6 +102,7 @@ const stores = seeds.map(([name, region, address, lat, lng], i) => {
     const amount = Math.round((base * seasonal * noise * factor) / 10) * 10
     return { month, amount }
   })
+  const totalSales = monthlySales.reduce((acc, s) => acc + s.amount, 0)
   const openedYear = 2018 + (id % 6)
   const openedMonth = String(((id * 7) % 12) + 1).padStart(2, '0')
   return {
@@ -115,10 +116,54 @@ const stores = seeds.map(([name, region, address, lat, lng], i) => {
     phone: `${areaCode[region]}-${300 + (id % 600)}-${String(1000 + ((id * 37) % 9000)).padStart(4, '0')}`,
     status,
     openedAt: `${openedYear}-${openedMonth}-01`,
-    monthlySales
+    monthlySales,
+    totalSales
   }
 })
 
-const db = { stores }
+// 대시보드 집계: 위에서 만든 stores 와 같은 소스로 한 번에 계산해 불일치를 차단한다.
+// (지역별/월별 group-by 누적은 Map 으로 같은 키끼리 합산하는 관용 패턴)
+function aggregateByRegion(stores) {
+  const map = new Map()
+  for (const s of stores) {
+    map.set(s.region, (map.get(s.region) || 0) + s.totalSales)
+  }
+  return [...map.entries()]
+    .map(([region, total]) => ({ region, total }))
+    .sort((a, b) => b.total - a.total)
+}
+
+function aggregateByMonth(stores) {
+  const map = new Map()
+  for (const s of stores) {
+    for (const m of s.monthlySales) {
+      map.set(m.month, (map.get(m.month) || 0) + m.amount)
+    }
+  }
+  return [...map.entries()]
+    .map(([month, total]) => ({ month, total }))
+    .sort((a, b) => a.month.localeCompare(b.month))
+}
+
+const regionSales = aggregateByRegion(stores)
+// 파이차트용: 매출 상위 6개 지역 + 나머지는 '기타' 한 조각으로 합산
+const top = regionSales.slice(0, 6).map(r => ({ name: r.region, value: r.total }))
+const restTotal = regionSales.slice(6).reduce((acc, r) => acc + r.total, 0)
+const pieData = restTotal > 0 ? [...top, { name: '기타', value: restTotal }] : top
+
+const totalSales = stores.reduce((acc, s) => acc + s.totalSales, 0)
+const dashboard = {
+  totalStores: stores.length,
+  activeStores: stores.filter(s => s.status === '운영중').length,
+  totalSales,
+  avgSales: Math.round(totalSales / stores.length),
+  regionSales,
+  monthlySales: aggregateByMonth(stores),
+  pieData
+}
+
+const db = { stores, dashboard }
 writeFileSync(join(__dirname, '..', 'db.json'), JSON.stringify(db, null, 2) + '\n', 'utf-8')
-console.log(`db.json 생성 완료: ${stores.length}개 매장, 각 ${months.length}개월 매출`)
+console.log(
+  `db.json 생성 완료: ${stores.length}개 매장(각 ${months.length}개월), dashboard 집계 포함`
+)

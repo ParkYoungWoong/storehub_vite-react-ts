@@ -1,10 +1,5 @@
 import { useLoaderData } from 'react-router'
-import type { storesLoader } from '@/routes/loaders/stores'
-import {
-  aggregateByRegion,
-  aggregateByMonth,
-  storeTotalSales
-} from '@/lib/aggregate'
+import type { dashboardLoader } from '@/routes/loaders/stores'
 import { formatEok } from '@/lib/format'
 import Panel from '@/components/ui/Panel'
 import Logo from '@/components/ui/Logo'
@@ -12,7 +7,7 @@ import RegionBarChart from '@/components/charts/RegionBarChart'
 import RegionPieChart from '@/components/charts/RegionPieChart'
 import MonthlyLineChart from '@/components/charts/MonthlyLineChart'
 
-type LoaderData = Awaited<ReturnType<typeof storesLoader>>
+type LoaderData = Awaited<ReturnType<typeof dashboardLoader>>
 
 function KpiCard({
   label,
@@ -57,23 +52,13 @@ function KpiCard({
 }
 
 export default function Dashboard() {
-  const { stores } = useLoaderData() as LoaderData
+  const { dashboard } = useLoaderData() as LoaderData
 
-  const totalSales = stores.reduce((acc, s) => acc + storeTotalSales(s), 0)
-  const activeCount = stores.filter(s => s.status === '운영중').length
-  const regionSales = aggregateByRegion(stores)
-  const monthly = aggregateByMonth(stores).map(m => ({
+  // 월별 추이: 공유 라인차트(StoreDetail 과 같이 씀)의 prop 모양에 맞추는 어댑터
+  const monthly = dashboard.monthlySales.map(m => ({
     label: m.month,
     value: m.total
   }))
-
-  // 파이 차트: 상위 6개 지역 + 나머지는 '기타'로 합산
-  const top = regionSales
-    .slice(0, 6)
-    .map(r => ({ name: r.region, value: r.total }))
-  const restTotal = regionSales.slice(6).reduce((acc, r) => acc + r.total, 0)
-  const pieData =
-    restTotal > 0 ? [...top, { name: '기타', value: restTotal }] : top
 
   return (
     <div className="space-y-6">
@@ -90,26 +75,26 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <KpiCard
           label="전체 매장"
-          value={`${stores.length}곳`}
+          value={`${dashboard.totalStores}곳`}
           code="All"
           index={0}
         />
         <KpiCard
           label="운영중"
-          value={`${activeCount}곳`}
+          value={`${dashboard.activeStores}곳`}
           code="Live"
           index={1}
         />
         <KpiCard
           label="연 매출 합계"
-          value={formatEok(totalSales)}
+          value={formatEok(dashboard.totalSales)}
           code="Gross"
           hero
           index={2}
         />
         <KpiCard
           label="매장 평균"
-          value={formatEok(Math.round(totalSales / stores.length))}
+          value={formatEok(dashboard.avgSales)}
           code="Avg"
           index={3}
         />
@@ -117,10 +102,10 @@ export default function Dashboard() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Panel title="지역별 매출">
-          <RegionBarChart data={regionSales} />
+          <RegionBarChart data={dashboard.regionSales} />
         </Panel>
         <Panel title="지역별 매출 비중">
-          <RegionPieChart data={pieData} />
+          <RegionPieChart data={dashboard.pieData} />
         </Panel>
         <Panel
           title="월별 전체 매출 추이"

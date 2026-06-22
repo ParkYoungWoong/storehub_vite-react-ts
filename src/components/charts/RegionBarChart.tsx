@@ -7,7 +7,7 @@ import {
   Tooltip,
   ResponsiveContainer
 } from 'recharts'
-import type { RegionSales } from '@/lib/aggregate'
+import type { RegionSales } from '@/types'
 import { compactWon, formatEok } from '@/lib/format'
 
 const axisTick = {

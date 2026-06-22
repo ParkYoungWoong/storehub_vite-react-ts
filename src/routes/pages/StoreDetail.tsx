@@ -1,6 +1,5 @@
 import { Link, useLoaderData } from 'react-router'
 import type { storeDetailLoader } from '@/routes/loaders/stores'
-import { storeTotalSales } from '@/lib/aggregate'
 import { formatEok, formatManwon } from '@/lib/format'
 import Panel from '@/components/ui/Panel'
 import StatusBadge from '@/components/ui/StatusBadge'
@@ -59,7 +58,7 @@ export default function StoreDetail() {
             />
             <Info
               label="연 매출"
-              value={formatEok(storeTotalSales(store))}
+              value={formatEok(store.totalSales)}
             />
           </dl>
         </Panel>

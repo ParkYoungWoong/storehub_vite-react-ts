@@ -8,11 +8,7 @@ import {
   ResponsiveContainer
 } from 'recharts'
 import { compactWon } from '@/lib/format'
-
-export interface LinePoint {
-  label: string // 'YYYY-MM'
-  value: number
-}
+import type { LinePoint } from '@/types'
 
 interface Props {
   data: LinePoint[]

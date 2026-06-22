@@ -7,11 +7,7 @@ import {
   ResponsiveContainer
 } from 'recharts'
 import { formatEok } from '@/lib/format'
-
-export interface PieDatum {
-  name: string
-  value: number
-}
+import type { PieDatum } from '@/types'
 
 // 브랜드 + 보조 팔레트
 const COLORS = [

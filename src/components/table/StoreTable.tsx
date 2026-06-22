@@ -11,7 +11,6 @@ import {
   type SortingState
 } from '@tanstack/react-table'
 import type { Store } from '@/types'
-import { storeTotalSales } from '@/lib/aggregate'
 import { formatEok } from '@/lib/format'
 import StatusBadge from '@/components/ui/StatusBadge'
 
@@ -25,8 +24,7 @@ const columns = [
     header: '상태',
     cell: info => <StatusBadge status={info.getValue()} />
   }),
-  columnHelper.accessor(row => storeTotalSales(row), {
-    id: 'totalSales',
+  columnHelper.accessor('totalSales', {
     header: '연 매출',
     cell: info => (
       <span className="font-display text-ink font-semibold tabular-nums">

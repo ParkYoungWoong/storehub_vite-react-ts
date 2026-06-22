@@ -7,7 +7,11 @@ import MapView from './pages/MapView'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import { requiresAuth } from './loaders/requiresAuth'
-import { storesLoader, storeDetailLoader } from './loaders/stores'
+import {
+  dashboardLoader,
+  storesLoader,
+  storeDetailLoader
+} from './loaders/stores'
 
 const router = createBrowserRouter([
   {
@@ -17,7 +21,7 @@ const router = createBrowserRouter([
       {
         path: '/',
         element: <Dashboard />,
-        loader: storesLoader
+        loader: dashboardLoader
       },
       {
         path: 'stores',
