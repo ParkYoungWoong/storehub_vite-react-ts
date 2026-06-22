@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "server": "json-server db.json --port 3003",
-    "start": "concurrently -n server,web -c green,cyan \"npm run server\" \"npm run dev\"",
+    "watch-dev": "vite",
+    "watch-server": "json-server db.json --port 3003",
+    "dev": "concurrently npm:watch-dev npm:watch-server",
     "gen:db": "node scripts/gen-db.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint .",

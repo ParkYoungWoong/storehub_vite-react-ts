@@ -50,8 +50,7 @@ export default function StoreTable({ data }: { data: Store[] }) {
     if (!composingRef.current) setQuery(urlQuery)
   }, [urlQuery])
 
-  // React Compiler는 TanStack Table이 반환하는 함수를 메모이즈할 수 없어
-  // 이 컴포넌트의 자동 최적화만 건너뛴다(동작에는 문제 없음).
+  // 동작에는 문제가 없지만 React Compiler에서는 TanStack Table이 반환하는 함수를 메모이제이션 할 수 없어서, 린트 규칙을 비활성화!
   // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data,
