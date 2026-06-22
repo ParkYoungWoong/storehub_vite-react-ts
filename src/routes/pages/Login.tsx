@@ -92,7 +92,7 @@ export default function Login() {
           </button>
 
           <p className="font-display text-muted text-center text-xs tracking-wide">
-            DEMO / admin / 1234
+            DEMO / admin / admin1234
           </p>
         </div>
       </form>
